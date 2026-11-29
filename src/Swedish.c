@@ -3,7 +3,7 @@
  * Bpp: 4
  * Opts: --bpp 4 --size 16 --no-compress --stride 1 --align 1 --font Roboto-VariableFont_wdth,wght.ttf --symbols åäöÅÄÖ --range 32-126 --format lvgl -o Swedish.c
  ******************************************************************************/
-
+#include <lvgl.h>
 #ifdef __has_include
     #if __has_include("lvgl.h")
         #ifndef LV_LVGL_H_INCLUDE_SIMPLE
@@ -1232,6 +1232,7 @@ lv_font_t Swedish = {
     .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,    /*Function pointer to get glyph's bitmap*/
     .line_height = 20,          /*The maximum line height required by the font*/
     .base_line = 4,             /*Baseline measured from the bottom of the line*/
+    .fallback = &lv_font_montserrat_16,
 #if !(LVGL_VERSION_MAJOR == 6 && LVGL_VERSION_MINOR == 0)
     .subpx = LV_FONT_SUBPX_NONE,
 #endif

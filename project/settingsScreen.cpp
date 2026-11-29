@@ -123,7 +123,6 @@ static void event_handler_transport(lv_event_t *e)
 // Create the settings screen UI
 void create_settings_screen(lv_obj_t *settingsTile)
 {
-
     lv_obj_t *title = lv_label_create(settingsTile);
 
     lv_label_set_text(title, "settings");
@@ -158,21 +157,21 @@ void create_settings_screen(lv_obj_t *settingsTile)
     // Create a drop down list for transport types
     lv_obj_t *trans_list = lv_dropdown_create(settingsTile);
     lv_dropdown_set_options(trans_list, "ALL\nBUS\nTRAIN\nFERRY");
-    lv_obj_set_style_text_font(trans_list, &Swedish, LV_PART_MAIN);
+    lv_obj_set_style_text_font(trans_list, &lv_font_montserrat_18, LV_PART_MAIN);
 
     lv_obj_t *trans_list_items = lv_dropdown_get_list(stop_list);
-    lv_obj_set_style_text_font(trans_list_items, &Swedish, LV_PART_MAIN);
-    lv_obj_set_style_text_font(trans_list_items, &Swedish, LV_PART_SELECTED);
+    lv_obj_set_style_text_font(trans_list_items, &lv_font_montserrat_18, LV_PART_MAIN);
+    lv_obj_set_style_text_font(trans_list_items, &lv_font_montserrat_18, LV_PART_SELECTED);
     
-    // Set selected stop to saved settings during startup
+    // Set selected tranport-type to saved settings during startup
     int selected_trans = preferences.getInt("selectedStop");
     lv_dropdown_set_selected(trans_list, selected_trans);
 
-    // Set the size and position of drop down list for stations
+    // Set the size and position of drop down list for transport-type
     lv_obj_set_size(trans_list, 250, 100);
     lv_obj_align(trans_list, LV_ALIGN_CENTER, 0, 60);
 
-    // Makes an event happen every time a change happens in the list for stations
+    // Makes an event happen every time a change happens in the list for tranport-types
     lv_obj_add_event_cb(trans_list, event_handler_transport, LV_EVENT_ALL, NULL);
 }
 
