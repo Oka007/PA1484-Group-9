@@ -119,11 +119,39 @@ static void event_handler_transport(lv_event_t *e)
         update_departure_screen(departures, selected_transport);
     }
 }
+//Funktion that makes a keyboard go away when you click outside said keyboard
+static void clicked_outside(lv_event_t * e){
+    lv_obj_t * kb = (lv_obj_t *)lv_event_get_user_data(e);
+
+    lv_obj_t * ta = lv_keyboard_get_textarea(kb);
+    if(ta != NULL){
+        lv_obj_clear_state(ta, LV_STATE_FOCUSED);
+    }
+    //hides keyboard
+    lv_obj_add_flag(kb, LV_OBJ_FLAG_HIDDEN);
+}
+
+//Makes an event everytime a key on the keyboard gets pressed
+static void event_keyboard(lv_event_t*e){
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t * ta = lv_event_get_target(e);
+    lv_obj_t * kb = (lv_obj_t *)lv_event_get_user_data(e);
+
+    if(code == LV_EVENT_CLICKED || code == LV_EVENT_FOCUSED){
+        lv_keyboard_set_textarea(kb, ta);
+        lv_obj_clear_flag(kb, LV_OBJ_FLAG_HIDDEN);
+    }
+    else if(code == LV_EVENT_READY || code == LV_EVENT_CANCEL || code == LV_EVENT_DEFOCUSED){
+        lv_obj_add_flag(kb, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_clear_state(ta, LV_STATE_FOCUSED);
+    }
+}
 
 // Create the settings screen UI
 void create_settings_screen(lv_obj_t *settingsTile)
 {
     lv_obj_t *title = lv_label_create(settingsTile);
+    lv_obj_add_flag(settingsTile, LV_OBJ_FLAG_CLICKABLE);
 
     lv_label_set_text(title, "settings");
 
@@ -149,7 +177,7 @@ void create_settings_screen(lv_obj_t *settingsTile)
 
     // Set the size and position of drop down list for stations
     lv_obj_set_size(stop_list, 250, 100);
-    lv_obj_align(stop_list, LV_ALIGN_CENTER, 0, -60);
+    lv_obj_align(stop_list, LV_ALIGN_TOP_LEFT, 20, 160);
 
     // Makes an event happen every time a change happens in the list for stations
     lv_obj_add_event_cb(stop_list, event_handler_stops, LV_EVENT_ALL, NULL);
@@ -169,9 +197,41 @@ void create_settings_screen(lv_obj_t *settingsTile)
 
     // Set the size and position of drop down list for transport-type
     lv_obj_set_size(trans_list, 250, 100);
-    lv_obj_align(trans_list, LV_ALIGN_CENTER, 0, 60);
+    lv_obj_align(trans_list, LV_ALIGN_TOP_RIGHT, -20, 160);
 
     // Makes an event happen every time a change happens in the list for tranport-types
     lv_obj_add_event_cb(trans_list, event_handler_transport, LV_EVENT_ALL, NULL);
+
+    //Create keyboard map
+    static const char * kb_map[] = {"A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P", LV_SYMBOL_BACKSPACE, "\n",
+                                    "Q", "S", "D", "F", "G", "J", "K", "L", "M",  LV_SYMBOL_NEW_LINE, "\n",
+                                    "W", "X", "C", "V", "B", "N", "Å", "Ä", "Ö", "H", ".", "\n",
+                                    LV_SYMBOL_CLOSE, " ",  " ", " ", LV_SYMBOL_OK, NULL
+                                   };
+
+    //Set the relative width of the buttons and other controls
+    static const lv_btnmatrix_ctrl_t kb_ctrl[] = {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6,
+                                                     4, 4, 4, 4, 4, 4, 4, 4, 4, 6,
+                                                     4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+                                                     2, LV_BTNMATRIX_CTRL_HIDDEN | 2, 6, LV_BTNMATRIX_CTRL_HIDDEN | 2, 2
+                                                    };
+
+    //Create a keyboard and add the new map as USER_1 mode
+    lv_obj_t * kb = lv_keyboard_create(settingsTile);
+
+    lv_keyboard_set_map(kb, LV_KEYBOARD_MODE_USER_1, kb_map, kb_ctrl);
+    lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_USER_1);
+    lv_obj_set_style_text_font(kb, &Swedish, LV_PART_MAIN);
+    lv_obj_add_flag(kb, LV_OBJ_FLAG_HIDDEN);
+
+    //Create a text area (ta) The keyboard will write here
+    lv_obj_t * ta = lv_textarea_create(settingsTile);
+    lv_obj_align(ta, LV_ALIGN_TOP_MID, 0, 60);
+    lv_obj_set_size(ta, lv_pct(90), 80);
+    lv_obj_set_style_text_font(ta, &Swedish, LV_PART_MAIN);
+
+    //makes something happen when you click or write something
+    lv_obj_add_event_cb(ta, event_keyboard, LV_EVENT_ALL, kb);
+    lv_obj_add_event_cb(settingsTile, clicked_outside, LV_EVENT_CLICKED, kb);
 }
 
