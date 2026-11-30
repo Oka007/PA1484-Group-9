@@ -8,6 +8,7 @@
 #include "Transport/train.h"
 #include "Transport/ferry.h"
 #include "secrets.h"
+#include "connectionStatus.h"
 
 #include <string>
  
@@ -38,10 +39,11 @@ JsonDocument getApiData(std::string loc_id){
 
         if(error){
             http.end();
+            update_api_display(false);
             return fail; 
         }
     http.end();
-
+    update_api_display(true);
     return doc; 
     }
     http.end();

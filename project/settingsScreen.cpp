@@ -8,6 +8,8 @@
 #include "api.h"
 
 lv_obj_t *wifiStatus = nullptr;
+lv_obj_t *apiStatus = nullptr;
+
 static JsonDocument station_json;
 JsonArray station_array;
 
@@ -159,8 +161,13 @@ void create_settings_screen(lv_obj_t *settingsTile)
 
     // Connection status area
     wifiStatus = lv_label_create(settingsTile);
+    apiStatus = lv_label_create(settingsTile);
+
     lv_label_set_text(wifiStatus, "WiFi Connection: 0%");
     lv_obj_align(wifiStatus, LV_ALIGN_TOP_RIGHT, -5, 5);
+    lv_label_set_text(apiStatus, "API not connected");
+    lv_obj_align(apiStatus, LV_ALIGN_TOP_RIGHT, -5, 12);
+    
 
     // Create a drop down list for stations
     lv_obj_t *stop_list = lv_dropdown_create(settingsTile);
