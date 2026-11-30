@@ -160,8 +160,8 @@ void create_settings_screen(lv_obj_t *settingsTile)
     lv_obj_set_style_text_font(trans_list, &lv_font_montserrat_18, LV_PART_MAIN);
 
     lv_obj_t *trans_list_items = lv_dropdown_get_list(stop_list);
-    lv_obj_set_style_text_font(trans_list_items, &lv_font_montserrat_18, LV_PART_MAIN);
-    lv_obj_set_style_text_font(trans_list_items, &lv_font_montserrat_18, LV_PART_SELECTED);
+    lv_obj_set_style_text_font(trans_list_items, &Swedish, LV_PART_MAIN);
+    lv_obj_set_style_text_font(trans_list_items, &Swedish, LV_PART_SELECTED);
     
     // Set selected tranport-type to saved settings during startup
     int selected_trans = preferences.getInt("selectedStop");

@@ -10,6 +10,7 @@ String readStations();
 static lv_obj_t* fromStop;
 static lv_obj_t* toStop;
 static lv_obj_t* resultLabel;
+LV_FONT_DECLARE(Swedish);
 
 
 static void getSelectedStops(lv_event_t*)
@@ -86,6 +87,11 @@ void create_journey_selection_screen(lv_obj_t* journeyTile)
     lv_dropdown_set_options(fromStop, stations.c_str());
     lv_obj_set_width(fromStop, 300);
     lv_obj_align(fromStop, LV_ALIGN_TOP_LEFT, 50, 70);
+    lv_obj_set_style_text_font(fromStop, &Swedish, LV_PART_MAIN);
+
+    lv_obj_t *fromStop_items = lv_dropdown_get_list(fromStop);
+    lv_obj_set_style_text_font(fromStop_items, &Swedish, LV_PART_MAIN);
+    lv_obj_set_style_text_font(fromStop_items, &Swedish, LV_PART_SELECTED);
 
     lv_obj_t* toLabel = lv_label_create(journeyTile);
     lv_label_set_text(toLabel, "To");
@@ -95,12 +101,17 @@ void create_journey_selection_screen(lv_obj_t* journeyTile)
     lv_dropdown_set_options(toStop, stations.c_str());
     lv_obj_set_width(toStop, 300);
     lv_obj_align(toStop, LV_ALIGN_TOP_LEFT, 50, 140);
+    lv_obj_set_style_text_font(toStop, &Swedish, LV_PART_MAIN);
 
+    lv_obj_t *toStop_items = lv_dropdown_get_list(toStop);
+    lv_obj_set_style_text_font(toStop_items, &Swedish, LV_PART_MAIN);
+    lv_obj_set_style_text_font(toStop_items, &Swedish, LV_PART_SELECTED);
 
     lv_obj_t* resultBox = lv_obj_create(journeyTile);
     lv_obj_set_size(resultBox, 300, 130);
-    lv_obj_align(resultBox, LV_ALIGN_TOP_LEFT, 40, 140);
+    lv_obj_align(resultBox, LV_ALIGN_TOP_LEFT, 50, 200);
     lv_obj_set_scroll_dir(resultBox, LV_DIR_VER);
+    lv_obj_set_style_text_font(resultBox, &Swedish, LV_PART_MAIN);
 
     resultLabel = lv_label_create(resultBox);
     lv_obj_set_width(resultLabel, lv_pct(100));
