@@ -25,6 +25,38 @@ std::string selected_transport = "ALL";
 
 LV_FONT_DECLARE(Swedish);
 
+String to_swedish_lower(String str){
+    str.replace("Ä", "ä");
+    str.replace("Ö", "ö");
+    str.replace("Å", "å");
+    str.toLowerCase();
+    return str;
+}
+
+String filterstations(const char* search){
+    String filterd_options = "";
+    String search_text = to_swedish_lower(String(search));
+
+    search_text.toLowerCase();
+
+    for(JsonObject station : station_array){
+        String name = station["StopLocation"]["name"].as<String>();
+        String name_lower = name;
+        name_lower = to_swedish_lower(name);
+
+        if(search_text.length() == 0 || name_lower.indexOf(search_text) != -1){
+            if(filterd_options.length() > 0){
+                filterd_options += "\n";
+            }
+            filterd_options += name;
+        }
+    }
+    if(filterd_options.length() == 0){
+        return "no results";
+    }
+    return filterd_options;
+}
+
 String readStations() {
     Serial.println("Run readStations()");
 
@@ -80,7 +112,7 @@ static void event_handler_stops(lv_event_t *e)
         LV_LOG_USER("Option: %s", buf);
 
         //Ignore when to user is klicking on the error message when there is no results
-        if (strcmp(buf, "no hits") == 0) {
+        if (strcmp(buf, "no results") == 0) {
             return;
         }
 
@@ -169,6 +201,12 @@ static void event_keyboard(lv_event_t*e){
     }
     if(code == LV_EVENT_CANCEL){
         lv_textarea_set_text(ta, "");
+    }
+    if(code == LV_EVENT_VALUE_CHANGED){
+        const char * txt = lv_textarea_get_text(ta);
+        String matches = filterstations(txt);
+
+        lv_dropdown_set_options(stop_list, matches.c_str());
     }
 }
 
