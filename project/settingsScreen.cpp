@@ -216,7 +216,7 @@ void create_settings_screen(lv_obj_t *settingsTile)
     lv_obj_add_event_cb(trans_list, event_handler_transport, LV_EVENT_ALL, NULL);
 
     // Creates button
-    lv_obj_t* refreshButton = lv_btn_create(departureTile);
+    lv_obj_t* refreshButton = lv_btn_create(settingsTile);
 
     //  Aligns button
     lv_obj_set_size(refreshButton, 110, 40);

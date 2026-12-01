@@ -18,58 +18,65 @@ static void getSelectedStops(lv_event_t*)
     int from = lv_dropdown_get_selected(fromStop);
     int to = lv_dropdown_get_selected(toStop);
 
-    if (from == to) {
-        return;
-    }
+    if (from == to) return;
 
     String fromId = station_array[from]["StopLocation"]["extId"].as<String>();
     String toId = station_array[to]["StopLocation"]["extId"].as<String>();
 
     JsonDocument journeys = getJourneys(fromId, toId);
 
-    String result = "";
-    int count = 0;
+    JsonObject bestTrip;
+    String bestArrival = "";
+
 
     for (JsonObject trip : journeys["Trip"].as<JsonArray>()) {
 
-        if (count == 5) break;
+        String date = trip["Destination"]["date"].as<String>();
+        String time = trip["Destination"]["time"].as<String>();
 
-        count++;
-        result += "Journey " + String(count) + "\n";
+        if (date.isEmpty() || time.isEmpty()) continue;
 
-        int ride = 0;
+        String arrival = date + time;
 
-        for (JsonObject leg : trip["LegList"]["Leg"].as<JsonArray>()) {
-
-            if (leg["type"].as<String>() != "JNY") continue;
-
-            String start = leg["Origin"]["name"].as<String>();
-            String time = leg["Origin"]["time"].as<String>();
-
-            if (ride == 0) {
-                result += "Start: ";
-            } else {
-                result += "Change: ";
-            }
-
-            result += time + " " + start + "\n";
-            ride++;
+        if (bestArrival == "" || arrival.compareTo(bestArrival) < 0) {
+            bestArrival = arrival;
+            bestTrip = trip;
         }
-
-        if (ride == 1) {
-            result += "No changes\n";
-        }
-
-        result += "\n";
     }
 
-    if (count == 0) {
-        result = "No journeys found";
+    if (bestTrip.isNull()) {
+        lv_label_set_text(resultLabel, "0");
+        return;
     }
+
+    String result = "Best Journey\n";
+    int ride = 0;
+
+
+    for (JsonObject part : bestTrip["LegList"]["Leg"].as<JsonArray>()) {
+
+        if (part["type"].as<String>() != "JNY") continue;
+
+        String start = part["Origin"]["name"].as<String>();
+        String time = part["Origin"]["time"].as<String>();
+
+        if (ride == 0) {
+            result += "Start: ";
+        } else {
+            result += "Change: ";
+        }
+
+        result += time + " " + start + "\n";
+        ride++;
+    }
+
+    if (ride == 1) result += "No changes\n";
+
+    result += "Arrival: ";
+    result += bestTrip["Destination"]["time"].as<String>();
 
     lv_label_set_text(resultLabel, result.c_str());
 }
-
 
 void create_journey_selection_screen(lv_obj_t* journeyTile)
 {
