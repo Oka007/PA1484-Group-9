@@ -6,6 +6,8 @@
 #include <LittleFS.h>
 #include "departureScreen.h"
 #include "api.h"
+#include <string.h>
+#include <ctype.h>
 
 lv_obj_t *wifiStatus = nullptr;
 lv_obj_t *apiStatus = nullptr;
@@ -135,17 +137,24 @@ static void clicked_outside(lv_event_t * e){
 
 //Makes an event everytime a key on the keyboard gets pressed
 static void event_keyboard(lv_event_t*e){
+    //Gets the type of event is happening
     lv_event_code_t code = lv_event_get_code(e);
+
     lv_obj_t * ta = lv_event_get_target(e);
     lv_obj_t * kb = (lv_obj_t *)lv_event_get_user_data(e);
 
+    //Makes the keyboard apear every time you click on the text box
     if(code == LV_EVENT_CLICKED || code == LV_EVENT_FOCUSED){
         lv_keyboard_set_textarea(kb, ta);
         lv_obj_clear_flag(kb, LV_OBJ_FLAG_HIDDEN);
     }
-    else if(code == LV_EVENT_READY || code == LV_EVENT_CANCEL || code == LV_EVENT_DEFOCUSED){
+    //If you click on the check mark or outside the keyboard then you the keyboard will disapear
+    else if(code == LV_EVENT_READY || code == LV_EVENT_DEFOCUSED){
         lv_obj_add_flag(kb, LV_OBJ_FLAG_HIDDEN);
         lv_obj_clear_state(ta, LV_STATE_FOCUSED);
+    }
+    if(code == LV_EVENT_CANCEL){
+        lv_textarea_set_text(ta, "");
     }
 }
 
@@ -216,7 +225,7 @@ void create_settings_screen(lv_obj_t *settingsTile)
     lv_obj_add_event_cb(trans_list, event_handler_transport, LV_EVENT_ALL, NULL);
 
     // Creates button
-    lv_obj_t* refreshButton = lv_btn_create(departureTile);
+    lv_obj_t* refreshButton = lv_btn_create(settingsTile);
 
     //  Aligns button
     lv_obj_set_size(refreshButton, 110, 40);
