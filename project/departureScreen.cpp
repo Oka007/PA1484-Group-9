@@ -9,11 +9,6 @@ LV_FONT_DECLARE(Swedish);
 lv_obj_t* departureTable = nullptr;
 lv_obj_t* departure_title = nullptr;
 
-static void refresh_departures(lv_event_t* event)
-// Refreshbuttons actions while being pressed.
-{
-    refresh_departures();
-}
 void refresh_departures()
 {
     JsonDocument api_json;
@@ -84,21 +79,6 @@ void create_departure_screen(lv_obj_t* departureTile)
     
     // Table alignment
     lv_obj_align(departureTable, LV_ALIGN_TOP_MID, 0, 70);
-
-    // Creates button
-    lv_obj_t* refreshButton = lv_btn_create(departureTile);
-
-    //  Aligns button
-    lv_obj_set_size(refreshButton, 110, 40);
-    lv_obj_align(refreshButton, LV_ALIGN_BOTTOM_RIGHT, -10, -10);
-
-    // Adds a click event to button
-    lv_obj_add_event_cb(refreshButton, refresh_departures, LV_EVENT_CLICKED, NULL);
-    
-    // Adds a button label
-    lv_obj_t* refreshLabel = lv_label_create(refreshButton);
-    lv_label_set_text(refreshLabel, "Refresh");
-    lv_obj_center(refreshLabel);
 }
 
 
