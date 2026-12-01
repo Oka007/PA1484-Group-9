@@ -97,6 +97,11 @@ void loop()
     refresh_departures();
   }
 
-  int wifiStrength = get_wifi_strength();
-  update_wifi_display(wifiStrength);
+  if (WiFi.status() != WL_CONNECTED) {
+    update_api_display(false);
+    update_wifi_display(-1);
+  } else {
+    int wifiStrength = get_wifi_strength();
+    update_wifi_display(wifiStrength);
+  }
 }

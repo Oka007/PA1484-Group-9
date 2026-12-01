@@ -15,7 +15,12 @@ int get_wifi_strength() {
 }
 
 void update_wifi_display(int strength) {
-    lv_label_set_text_fmt(wifiStatus, "WiFi Connection: %d%%", strength);
+    if (strength == -1) {
+        lv_label_set_text(wifiStatus, "WiFi not connected");
+    } else {
+        lv_label_set_text_fmt(wifiStatus, "WiFi Connection: %d%%", strength);
+    }
+    
 }
 
 void update_api_display(bool connected) {

@@ -76,7 +76,7 @@ void create_ui() {
     lv_obj_set_y(t1_label, 150);
     lv_obj_set_y(t1_project_name, 70);
     lv_label_set_text(t1_project_name, "Public transport information and \ninteraction on ESP32");
-    lv_label_set_text(t1_label, "v.0.0\n Group 09\nOlle Andersson,\n Josefine Johnsson, Mahmmod Sulaiman, \nOlof Carlander");
+    lv_label_set_text(t1_label, "v.1.0\n Group 09\nOlle Andersson,\n Josefine Johnsson, Mahmmod Sulaiman, \nOlof Carlander");
     lv_obj_set_style_text_font(t1_label, &lv_font_montserrat_18, 0);
     lv_obj_set_style_text_font(t1_project_name, &lv_font_montserrat_28, 0);
     lv_obj_set_style_text_decor(t1_project_name, LV_TEXT_DECOR_UNDERLINE, 0);

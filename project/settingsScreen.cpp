@@ -25,7 +25,8 @@ std::string selected_transport = "ALL";
 
 LV_FONT_DECLARE(Swedish);
 
-String to_swedish_lower(String str){
+//Makes every letter lowercase
+static String to_swedish_lower(String str){
     str.replace("Ä", "ä");
     str.replace("Ö", "ö");
     str.replace("Å", "å");
@@ -33,7 +34,8 @@ String to_swedish_lower(String str){
     return str;
 }
 
-String filterstations(const char* search){
+//filters stations based on if their names contain certain letters
+static String filterstations(const char* search){
     String filterd_options = "";
     String search_text = to_swedish_lower(String(search));
 
@@ -266,7 +268,7 @@ void create_settings_screen(lv_obj_t *settingsTile)
     lv_obj_set_style_text_font(trans_list_items, &Swedish, LV_PART_SELECTED);
     
     // Set selected tranport-type to saved settings during startup
-    int selected_trans = preferences.getInt("selectedStop");
+    int selected_trans = preferences.getInt("selectedTran");
     lv_dropdown_set_selected(trans_list, selected_trans);
 
     // Set the size and position of drop down list for transport-type
@@ -292,9 +294,9 @@ void create_settings_screen(lv_obj_t *settingsTile)
     lv_obj_center(refreshLabel);
     
     //Create keyboard map
-    static const char * kb_map[] = {"A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P", LV_SYMBOL_BACKSPACE, "\n",
-                                    "Q", "S", "D", "F", "G", "J", "K", "L", "M",  LV_SYMBOL_NEW_LINE, "\n",
-                                    "W", "X", "C", "V", "B", "N", "Å", "Ä", "Ö", "H", ".", "\n",
+    static const char * kb_map[] = {"Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å", LV_SYMBOL_BACKSPACE, "\n",
+                                    "A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä",  LV_SYMBOL_NEW_LINE, "\n",
+                                    "Z", "X", "C", "V", "B", "N", "M", ".", "\n",
                                     LV_SYMBOL_CLOSE, " ",  " ", " ", LV_SYMBOL_OK, NULL
                                    };
 
