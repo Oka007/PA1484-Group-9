@@ -166,7 +166,7 @@ void create_settings_screen(lv_obj_t *settingsTile)
     lv_label_set_text(wifiStatus, "WiFi Connection: 0%");
     lv_obj_align(wifiStatus, LV_ALIGN_TOP_RIGHT, -5, 5);
     lv_label_set_text(apiStatus, "API not connected");
-    lv_obj_align(apiStatus, LV_ALIGN_TOP_RIGHT, -5, 12);
+    lv_obj_align(apiStatus, LV_ALIGN_TOP_LEFT, 5, 5);
     
 
     // Create a drop down list for stations
