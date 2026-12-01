@@ -23,6 +23,7 @@ static void getSelectedStops(lv_event_t*)
     String fromId = station_array[from]["StopLocation"]["extId"].as<String>();
     String toId = station_array[to]["StopLocation"]["extId"].as<String>();
 
+
     JsonDocument journeys = getJourneys(fromId, toId);
 
     JsonObject bestTrip;
@@ -33,6 +34,7 @@ static void getSelectedStops(lv_event_t*)
 
         String date = trip["Destination"]["date"].as<String>();
         String time = trip["Destination"]["time"].as<String>();
+
 
         if (date.isEmpty() || time.isEmpty()) continue;
 
@@ -45,7 +47,7 @@ static void getSelectedStops(lv_event_t*)
     }
 
     if (bestTrip.isNull()) {
-        lv_label_set_text(resultLabel, "0");
+        lv_label_set_text(resultLabel, "No Trip found");
         return;
     }
 
@@ -59,6 +61,7 @@ static void getSelectedStops(lv_event_t*)
 
         String start = part["Origin"]["name"].as<String>();
         String time = part["Origin"]["time"].as<String>();
+        String vehicle = part["name"].as<String>();
 
         if (ride == 0) {
             result += "Start: ";
@@ -66,7 +69,7 @@ static void getSelectedStops(lv_event_t*)
             result += "Change: ";
         }
 
-        result += time + " " + start + "\n";
+        result += time + " " + start + " - " + vehicle + "\n";
         ride++;
     }
 
