@@ -149,6 +149,12 @@ static void event_keyboard(lv_event_t*e){
     }
 }
 
+static void refresh_departures(lv_event_t* event)
+// Refreshbuttons actions while being pressed.
+{
+    refresh_departures();
+}
+
 // Create the settings screen UI
 void create_settings_screen(lv_obj_t *settingsTile)
 {
@@ -209,6 +215,21 @@ void create_settings_screen(lv_obj_t *settingsTile)
     // Makes an event happen every time a change happens in the list for tranport-types
     lv_obj_add_event_cb(trans_list, event_handler_transport, LV_EVENT_ALL, NULL);
 
+    // Creates button
+    lv_obj_t* refreshButton = lv_btn_create(departureTile);
+
+    //  Aligns button
+    lv_obj_set_size(refreshButton, 110, 40);
+    lv_obj_align(refreshButton, LV_ALIGN_BOTTOM_RIGHT, -10, -10);
+
+    // Adds a click event to button
+    lv_obj_add_event_cb(refreshButton, refresh_departures, LV_EVENT_CLICKED, NULL);
+
+    // Adds a button label
+    lv_obj_t* refreshLabel = lv_label_create(refreshButton);
+    lv_label_set_text(refreshLabel, "Refresh");
+    lv_obj_center(refreshLabel);
+    
     //Create keyboard map
     static const char * kb_map[] = {"A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P", LV_SYMBOL_BACKSPACE, "\n",
                                     "Q", "S", "D", "F", "G", "J", "K", "L", "M",  LV_SYMBOL_NEW_LINE, "\n",
