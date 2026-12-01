@@ -11,6 +11,7 @@
 
 lv_obj_t *wifiStatus = nullptr;
 lv_obj_t *apiStatus = nullptr;
+lv_obj_t *stop_list;
 
 static JsonDocument station_json;
 JsonArray station_array;
@@ -185,7 +186,7 @@ void create_settings_screen(lv_obj_t *settingsTile)
     
 
     // Create a drop down list for stations
-    lv_obj_t *stop_list = lv_dropdown_create(settingsTile);
+    stop_list = lv_dropdown_create(settingsTile);
     lv_dropdown_set_options(stop_list, readStations().c_str());
     lv_obj_set_style_text_font(stop_list, &Swedish, LV_PART_MAIN);
 
